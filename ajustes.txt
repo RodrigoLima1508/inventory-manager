@@ -1,0 +1,4 @@
+aumentar o tamanho dos cards de etiquetas e ribbons no menu de estoque 
+tirar essa porcentagem (ou ajustar pra q fique menos confuso pois está atrapalhando o valor das etiquetas/ribbons
+ao criar usuario está dando erro;
+altera a cor do design pra um preto fosco

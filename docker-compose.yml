@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    container_name: print-manager-staging
+    ports:
+      - "7950:7950"
+    volumes:
+      - ./database.db:/app/database.db
+      - ./uploads:/app/uploads
+      - ./backups:/app/backups
+    restart: always

@@ -1,0 +1,170 @@
+{
+  "informacoes_sistema": {
+    "nome": "PrintManager",
+    "versao": "1.0.0",
+    "descricao": "Sistema de gerenciamento de impressoras, coletores e estoque",
+    "api_porta": 7950,
+    "tecnologias": ["Node.js", "Express", "SQLite", "React", "Vite"]
+  },
+  "tabelas_banco": {
+    "printers": {
+      "descricao": "Impressoras cadastradas no sistema",
+      "campos": ["id", "model", "ip", "serial", "status", "location", "online_status", "obs"],
+      "registros": []
+    },
+    "collectors": {
+      "descricao": "Coletores de dados cadastrados",
+      "campos": ["id", "name", "alcis_login", "serial", "mac", "status", "registration_date", "purchase_date", "location", "modelo", "lote_categoria"],
+      "registros": []
+    },
+    "collector_events": {
+      "descricao": "Eventos/ocorrências dos coletores",
+      "campos": ["id", "description", "event_date", "collector_id"],
+      "registros": []
+    },
+    "stock_history": {
+      "descricao": "Histórico de movimentações de estoque",
+      "campos": ["id", "data_hora", "mes", "tipo_movimentacao", "etiqueta_entrada", "etiqueta_saida", "ribbon_entrada", "ribbon_saida"],
+      "registros": []
+    },
+    "stock_settings": {
+      "descricao": "Configurações de estoque mínimo",
+      "campos": ["item", "min_stock"],
+      "registros": [
+        { "item": "Etiquetas", "min_stock": 130 },
+        { "item": "Ribbon", "min_stock": 20 }
+      ]
+    },
+    "users": {
+      "descricao": "Usuários do sistema",
+      "campos": ["id", "username", "password", "role"],
+      "registros": [
+        { "id": 1, "username": "admin", "role": "read_only" }
+      ]
+    },
+    "asset_terms": {
+      "descricao": "Termos de ativos",
+      "campos": ["id", "colaborador", "tipo_ativo", "modelo", "termo_enviado", "termo_assinado", "anexado_mildesk", "data_registro"],
+      "registros": []
+    }
+  },
+  "status_impressoras": {
+    "online": "Online",
+    "offline": "Offline",
+    "disponivel": "Disponível (Backup)",
+    "instavel": "Instável"
+  },
+  "status_coletores": {
+    "ativos": ["Ativo", "Backup", "Inativo", "Manutenção", "Descarte"]
+  },
+  "tipos_movimentacao_estoque": {
+    "entrada": "Entrada",
+    "saida": "Saída"
+  },
+  "ocorrencias_padrao": [
+    {
+      "categoria": "Conectividade / Rede",
+      "tipos": [
+        "Queda de rede",
+        "Sem sinal Wi-Fi / rede indisponível",
+        "Problema de sincronização com servidor",
+        "Gatilho de leitura não envia dados",
+        "Outro..."
+      ]
+    },
+    {
+      "categoria": "Hardware",
+      "tipos": [
+        "Teclado com falha",
+        "Touchscreen com falha",
+        "Bateria com problema / não carrega",
+        "Botão ligar/desligar com problema",
+        "Sensor de código de barras com falha",
+        "Tela / display com defeito",
+        "Alto-falante / buzzer não funciona",
+        "Outro..."
+      ]
+    },
+    {
+      "categoria": "Software / Sistema",
+      "tipos": [
+        "Aplicativo travando / fechando sozinho",
+        "Sistema lento / travando",
+        "Erro ao abrir aplicativo",
+        "Problema de login / autenticação",
+        "Outro..."
+      ]
+    },
+    {
+      "categoria": "Operação / Uso",
+      "tipos": [
+        "Gatilho não funcionando",
+        "Código de barras não lido corretamente",
+        "Registro de dados não salvando",
+        "Falha na impressão (se aplicável)",
+        "Outro..."
+      ]
+    },
+    {
+      "categoria": "Outros / Gerais",
+      "tipos": [
+        "Problema físico / dano externo",
+        "Falha intermitente não especificada",
+        "Atualização de sistema falhou",
+        "Manutenção preventiva necessária",
+        "Outro..."
+      ]
+    }
+  ],
+  "credenciais_default": {
+    "usuario": "admin",
+    "senha": "discra"
+  },
+  "configuracoes": {
+    "backup_automatico": {
+      "habilitado": true,
+      "horario": "12:30",
+      "diretorio": "backups/"
+    },
+    "verificacao_printers": {
+      "intervalo_ms": 10000,
+      "timeout_ping_ms": 2000
+    }
+  },
+  "rotas_api": {
+    "autenticacao": [
+      "POST /api/login",
+      "POST /api/users/register",
+      "GET /api/users",
+      "PUT /api/users/:id",
+      "DELETE /api/users/:id"
+    ],
+    "printers": [
+      "GET /api/printers",
+      "POST /api/printers",
+      "DELETE /api/printers/:id",
+      "GET /api/printers/:id/events",
+      "POST /api/printers/:id/events"
+    ],
+    "collectors": [
+      "GET /api/collectors",
+      "POST /api/collectors",
+      "PUT /api/collectors/:id",
+      "DELETE /api/collectors/:id",
+      "GET /api/collectors/:id/events",
+      "POST /api/collectors/:id/events",
+      "GET /api/collectors/stats/count"
+    ],
+    "stock": [
+      "GET /api/stock",
+      "POST /api/stock/manual",
+      "PUT /api/stock/logs/:id"
+    ],
+    "terms": [
+      "GET /api/terms",
+      "POST /api/terms",
+      "DELETE /api/terms/:id",
+      "POST /api/terms/import"
+    ]
+  }
+}

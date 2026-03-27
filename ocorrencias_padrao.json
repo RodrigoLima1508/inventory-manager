@@ -1,0 +1,55 @@
+[
+  {
+    "categoria": "Conectividade / Rede",
+    "tipos": [
+      "Queda de rede",
+      "Sem sinal Wi-Fi / rede indisponível",
+      "Problema de sincronização com servidor",
+      "Gatilho de leitura não envia dados",
+      "Outro..."
+    ]
+  },
+  {
+    "categoria": "Hardware",
+    "tipos": [
+      "Teclado com falha",
+      "Touchscreen com falha",
+      "Bateria com problema / não carrega",
+      "Botão ligar/desligar com problema",
+      "Sensor de código de barras com falha",
+      "Tela / display com defeito",
+      "Alto-falante / buzzer não funciona",
+      "Outro..."
+    ]
+  },
+  {
+    "categoria": "Software / Sistema",
+    "tipos": [
+      "Aplicativo travando / fechando sozinho",
+      "Sistema lento / travando",
+      "Erro ao abrir aplicativo",
+      "Problema de login / autenticação",
+      "Outro..."
+    ]
+  },
+  {
+    "categoria": "Operação / Uso",
+    "tipos": [
+      "Gatilho não funcionando",
+      "Código de barras não lido corretamente",
+      "Registro de dados não salvando",
+      "Falha na impressão (se aplicável)",
+      "Outro..."
+    ]
+  },
+  {
+    "categoria": "Outros / Gerais",
+    "tipos": [
+      "Problema físico / dano externo",
+      "Falha intermitente não especificada",
+      "Atualização de sistema falhou",
+      "Manutenção preventiva necessária",
+      "Outro..."
+    ]
+  }
+]
